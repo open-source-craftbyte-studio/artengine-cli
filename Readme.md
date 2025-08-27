@@ -6,7 +6,6 @@ Command-line interface for ArtEngine.
 
 - **Java 17+**
 - **Maven 3.8+**
-- Git, curl/wget (for installation scripts)
 
 Make sure `java -version` and `mvn -version` work.
 
@@ -21,14 +20,14 @@ You can install them with a single command depending on your system.
 
 ```bash
 curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-linux" \
-  -o /usr/local/bin/artengine && chmod +x /usr/local/bin/artengine
+  -o /usr/local/bin/artEngineCLI && chmod +x /usr/local/bin/artEngineCLI
 ```
 
 ### macOS
 
 ```bash
 curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-macos" \
-  -o /usr/local/bin/artengine && chmod +x /usr/local/bin/artengine
+  -o /usr/local/bin/artEngineCLI && chmod +x /usr/local/bin/artEngineCLI
 ```
 
 ### Windows (PowerShell, run as Administrator)
@@ -36,7 +35,7 @@ curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine
 ```bash
 Invoke-WebRequest `
   -Uri "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-windows.exe" `
-  -OutFile "C:\Program Files\ArtEngine\artengine.exe"
+  -OutFile "C:\Program Files\ArtEngine\artEngineCLI.exe"
 
 setx PATH "%PATH%;C:\Program Files\ArtEngine"
 ```
