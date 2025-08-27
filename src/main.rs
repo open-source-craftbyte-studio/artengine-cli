@@ -5,6 +5,7 @@ mod utils;
 use clap::{Parser, Subcommand};
 use crate::commands::build::build;
 use crate::commands::create_entity::create_entity;
+use crate::commands::create_scene::create_scene;
 use crate::commands::create_service::create_service;
 use crate::commands::init::init_repository;
 use crate::commands::release::release;
@@ -25,9 +26,9 @@ enum Commands {
         /// Name of the project
         project_name: String,
     },
-    /// Add an element (entity, ui, service)
+    /// Add an element (entity, ui, service, scene)
     Add {
-        /// Type of element (entity/ui/service)
+        /// Type of element (entity/ui/service/scene)
         kind: String,
         /// Name of the element
         name: String,
@@ -62,6 +63,7 @@ fn main() {
                 "entity" => create_entity(&project_name, &name, "entities"),
                 "ui" => create_entity(&project_name, &name, "ui"),
                 "service" => create_service(&project_name, &name),
+                "scene" => create_scene(&project_name, &name),
                 _ => eprintln!("❌ Error: Invalid type '{}'. Use entity/ui/service.", kind),
             }
         },

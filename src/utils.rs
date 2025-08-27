@@ -1,4 +1,5 @@
-use std::env;
+use std::{env, fs};
+use std::path::Path;
 
 pub fn get_strings(variable: &str) -> (String, String) {
     let mut chars = variable.chars();
@@ -43,4 +44,13 @@ pub fn is_valid_identifier(name: &str) -> bool {
     }
 
     name.chars().all(|c| c.is_ascii_alphanumeric())
+}
+
+pub fn create_dir(path: String) {
+    let dir = Path::new(&path);
+    fs::create_dir_all(dir).expect("❌ Failed to create target directory.");
+}
+
+pub fn create_file(file_path: String, content: String) {
+    fs::write(file_path, content).expect("❌ Failed to write file.");
 }
