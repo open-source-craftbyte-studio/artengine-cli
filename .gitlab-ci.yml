@@ -39,6 +39,7 @@ build:macos:
     - wget https://ziglang.org/download/0.12.1/zig-linux-x86_64-0.12.1.tar.xz
     - tar -xf zig-linux-x86_64-0.12.1.tar.xz
     - export PATH="$PWD/zig-linux-x86_64-0.12.1:$PATH"
+    - rustup target add x86_64-apple-darwin
     - cargo install cargo-zigbuild
     - cargo zigbuild --release --target x86_64-apple-darwin
     - mkdir -p dist
