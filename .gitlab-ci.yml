@@ -33,9 +33,11 @@ build:windows:
 
 build:macos:
   stage: build
-  image: rustembedded/cross:x86_64-apple-darwin-latest
+  image: rust:latest
   script:
-    - cross build --release --target x86_64-apple-darwin
+    - apt-get update && apt-get install -y unzip
+    - cargo install cargo-zigbuild
+    - cargo zigbuild --release --target x86_64-apple-darwin
     - mkdir -p dist
     - cp target/x86_64-apple-darwin/release/artengine-cli dist/artEngineCLI-macos
   artifacts:
