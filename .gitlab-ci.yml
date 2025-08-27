@@ -1,0 +1,44 @@
+stages:
+  - build
+
+variables:
+  CARGO_TERM_COLOR: always
+
+build:linux:
+  stage: build
+  image: rust:latest
+  script:
+    - rustup target add x86_64-unknown-linux-gnu
+    - cargo build --release --target x86_64-unknown-linux-gnu
+    - mkdir -p dist
+    - cp target/x86_64-unknown-linux-gnu/release/artengine dist/artEngineCLI-linux
+  artifacts:
+    paths:
+      - dist/artEngineCLI-linux
+    expire_in: 1 week
+
+build:windows:
+  stage: build
+  image: rust:latest
+  script:
+    - rustup target add x86_64-pc-windows-gnu
+    - cargo build --release --target x86_64-pc-windows-gnu
+    - mkdir -p dist
+    - cp target/x86_64-pc-windows-gnu/release/artengine.exe dist/artEngineCLI-windows.exe
+  artifacts:
+    paths:
+      - dist/artEngineCLI-windows.exe
+    expire_in: 1 week
+
+build:macos:
+  stage: build
+  image: rust:latest
+  script:
+    - rustup target add x86_64-apple-darwin
+    - cargo build --release --target x86_64-apple-darwin
+    - mkdir -p dist
+    - cp target/x86_64-apple-darwin/release/artengine dist/artEngineCLI-macos
+  artifacts:
+    paths:
+      - dist/artEngineCLI-macos
+    expire_in: 1 week
