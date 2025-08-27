@@ -19,25 +19,24 @@ You can install them with a single command depending on your system.
 ### Linux
 
 ```bash
-curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-linux" \
-  -o /usr/local/bin/artEngineCLI && chmod +x /usr/local/bin/artEngineCLI
+sudo curl -L "https://gitlab.com/api/v4/projects/radziuDev%2Fartengine-cli/packages/generic/artengine/latest/artEngineCLI-linux" -o /usr/local/bin/artEngineCLI && sudo chmod +x /usr/local/bin/artEngineCLI
 ```
 
 ### macOS
 
 ```bash
-curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-macos" \
-  -o /usr/local/bin/artEngineCLI && chmod +x /usr/local/bin/artEngineCLI
+sudo curl -L "https://gitlab.com/api/v4/projects/radziuDev%2Fartengine-cli/packages/generic/artengine/latest/artEngineCLI-macos" -o /usr/local/bin/artEngineCLI && sudo chmod +x /usr/local/bin/artEngineCLI
 ```
 
-### Windows (PowerShell, run as Administrator)
+### Windows (PowerShell, run as Administrator and restart shell after)
 
 ```bash
-Invoke-WebRequest `
-  -Uri "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-windows.exe" `
-  -OutFile "C:\Program Files\ArtEngine\artEngineCLI.exe"
+$url = "https://gitlab.com/api/v4/projects/radziuDev%2Fartengine-cli/packages/generic/artengine/latest/artEngineCLI-windows.exe"
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
+Invoke-WebRequest $url -OutFile "$env:ProgramFiles\artEngineCLI.exe"
 
-setx PATH "%PATH%;C:\Program Files\ArtEngine"
+$path = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', "$path;$env:ProgramFiles", 'User')
 ```
 
 ### 🔧 Usage
@@ -45,7 +44,7 @@ setx PATH "%PATH%;C:\Program Files\ArtEngine"
 After installation you can run:
 
 ```bash
-artengine --help
+artEngineCLI --help
 ```
 
 ### 🆕 Updating
