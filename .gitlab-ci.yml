@@ -11,7 +11,7 @@ build:linux:
     - rustup target add x86_64-unknown-linux-gnu
     - cargo build --release --target x86_64-unknown-linux-gnu
     - mkdir -p dist
-    - cp target/x86_64-unknown-linux-gnu/release/artengine dist/artEngineCLI-linux
+    - cp target/x86_64-unknown-linux-gnu/release/artengine-cli dist/artEngineCLI-linux
   artifacts:
     paths:
       - dist/artEngineCLI-linux
@@ -24,7 +24,7 @@ build:windows:
     - rustup target add x86_64-pc-windows-gnu
     - cargo build --release --target x86_64-pc-windows-gnu
     - mkdir -p dist
-    - cp target/x86_64-pc-windows-gnu/release/artengine.exe dist/artEngineCLI-windows.exe
+    - cp target/x86_64-pc-windows-gnu/release/artengine-cli.exe dist/artEngineCLI-windows.exe
   artifacts:
     paths:
       - dist/artEngineCLI-windows.exe
@@ -37,7 +37,7 @@ build:macos:
     - rustup target add x86_64-apple-darwin
     - cargo build --release --target x86_64-apple-darwin
     - mkdir -p dist
-    - cp target/x86_64-apple-darwin/release/artengine dist/artEngineCLI-macos
+    - cp target/x86_64-apple-darwin/release/artengine-cli dist/artEngineCLI-macos
   artifacts:
     paths:
       - dist/artEngineCLI-macos
