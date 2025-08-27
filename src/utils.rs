@@ -36,3 +36,11 @@ pub fn get_current_dir_name() -> String {
 
     project_name
 }
+
+pub fn is_valid_identifier(name: &str) -> bool {
+    if name.is_empty() {
+        return false;
+    }
+
+    name.chars().all(|c| c.is_ascii_alphanumeric())
+}
