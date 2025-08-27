@@ -5,6 +5,8 @@ use crate::files::pom_file::pom_file;
 use crate::utils::{create_dir, create_file, get_strings};
 
 pub fn init_repository(name: &str) {
+    println!("🔨 Creating a repository...");
+
     let (name, _) = get_strings(name);
     let base_path = format!("{}/src/main/kotlin/com/{}", name, name);
 
