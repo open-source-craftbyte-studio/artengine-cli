@@ -22,6 +22,7 @@ build:windows:
   image: rust:latest
   script:
     - rustup target add x86_64-pc-windows-gnu
+    - apt-get update && apt-get install -y gcc-mingw-w64-x86-64
     - cargo build --release --target x86_64-pc-windows-gnu
     - mkdir -p dist
     - cp target/x86_64-pc-windows-gnu/release/artengine-cli.exe dist/artEngineCLI-windows.exe
@@ -32,10 +33,9 @@ build:windows:
 
 build:macos:
   stage: build
-  image: rust:latest
+  image: ghcr.io/cross-rs/x86_64-apple-darwin:latest
   script:
-    - rustup target add x86_64-apple-darwin
-    - cargo build --release --target x86_64-apple-darwin
+    - cross build --release --target x86_64-apple-darwin
     - mkdir -p dist
     - cp target/x86_64-apple-darwin/release/artengine-cli dist/artEngineCLI-macos
   artifacts:
