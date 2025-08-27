@@ -58,21 +58,14 @@ publish:
   stage: publish
   image: curlimages/curl:latest
   needs:
-    - job: build:linux
-      artifacts: true
-    - job: build:windows
-      artifacts: true
-    - job: build:macos
-      artifacts: true
+    - build:linux
+    - build:windows
+    - build:macos
   script:
-    - echo Uploading Linux binary...
-      - curl --header JOB-TOKEN:$CI_JOB_TOKEN --upload-file dist/artEngineCLI-linux https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/$CI_COMMIT_TAG/artEngineCLI-linux
-      - curl --header JOB-TOKEN:$CI_JOB_TOKEN --upload-file dist/artEngineCLI-linux https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-linux
-      - echo Uploading Windows binary...
-      - curl --header JOB-TOKEN:$CI_JOB_TOKEN --upload-file dist/artEngineCLI-windows.exe https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/$CI_COMMIT_TAG/artEngineCLI-windows.exe
-      - curl --header JOB-TOKEN:$CI_JOB_TOKEN --upload-file dist/artEngineCLI-windows.exe https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-windows.exe
-      - echo Uploading macOS binary...
-      - curl --header JOB-TOKEN:$CI_JOB_TOKEN --upload-file dist/artEngineCLI-macos https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/$CI_COMMIT_TAG/artEngineCLI-macos
-      - curl --header JOB-TOKEN:$CI_JOB_TOKEN --upload-file dist/artEngineCLI-macos https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-macos
+    - echo "Creating Release for tag $CI_COMMIT_TAG..."
+    - curl --header "PRIVATE-TOKEN $GITLAB_PERSONAL_ACCESS_TOKEN" --data 'name=$CI_COMMIT_TAG&tag_name=$CI_COMMIT_TAG&description=Automated release' -X POST "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/releases" || echo "Release already exists"
+    - curl --header "PRIVATE-TOKEN $GITLAB_PERSONAL_ACCESS_TOKEN" --upload-file dist/artEngineCLI-linux "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/releases/$CI_COMMIT_TAG/assets/links?name=artEngineCLI-linux&url=https://gitlab.com/radziuDev/artengine-cli/-/jobs/artifacts/$CI_COMMIT_TAG/raw/dist/artEngineCLI-linux?job=build:linux"
+    - curl --header "PRIVATE-TOKEN $GITLAB_PERSONAL_ACCESS_TOKEN" --upload-file dist/artEngineCLI-windows.exe "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/releases/$CI_COMMIT_TAG/assets/links?name=artEngineCLI-windows.exe&url=https://gitlab.com/radziuDev/artengine-cli/-/jobs/artifacts/$CI_COMMIT_TAG/raw/dist/artEngineCLI-windows.exe?job=build:windows"
+    - curl --header "PRIVATE-TOKEN $GITLAB_PERSONAL_ACCESS_TOKEN" --upload-file dist/artEngineCLI-macos "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/releases/$CI_COMMIT_TAG/assets/links?name=artEngineCLI-macos&url=https://gitlab.com/radziuDev/artengine-cli/-/jobs/artifacts/$CI_COMMIT_TAG/raw/dist/artEngineCLI-macos?job=build:macos"
   rules:
     - if: $CI_COMMIT_TAG
