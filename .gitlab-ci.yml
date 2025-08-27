@@ -66,11 +66,14 @@ publish:
       artifacts: true
   script:
     - echo "Publishing to GitLab Package Registry..."
-    - FILE_NAME=$(basename dist/artEngineCLI-linux) && curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-linux "$PACKAGE_REGISTRY_BASE/$CI_COMMIT_TAG/$FILE_NAME"
-    - FILE_NAME=$(basename dist/artEngineCLI-linux) && curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-linux "$PACKAGE_REGISTRY_BASE/latest/$FILE_NAME"
-    - FILE_NAME=$(basename dist/artEngineCLI-windows.exe) && curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-windows.exe "$PACKAGE_REGISTRY_BASE/$CI_COMMIT_TAG/$FILE_NAME"
-    - FILE_NAME=$(basename dist/artEngineCLI-windows.exe) && curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-windows.exe "$PACKAGE_REGISTRY_BASE/latest/$FILE_NAME"
-    - FILE_NAME=$(basename dist/artEngineCLI-macos) && curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-macos "$PACKAGE_REGISTRY_BASE/$CI_COMMIT_TAG/$FILE_NAME"
-    - FILE_NAME=$(basename dist/artEngineCLI-macos) && curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-macos "$PACKAGE_REGISTRY_BASE/latest/$FILE_NAME"
+    - echo "Uploading Linux binary..."
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-linux "$PACKAGE_REGISTRY_BASE/$CI_COMMIT_TAG/artEngineCLI-linux"
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-linux "$PACKAGE_REGISTRY_BASE/latest/artEngineCLI-linux"
+    - echo "Uploading Windows binary..."
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-windows.exe "$PACKAGE_REGISTRY_BASE/$CI_COMMIT_TAG/artEngineCLI-windows.exe"
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-windows.exe "$PACKAGE_REGISTRY_BASE/latest/artEngineCLI-windows.exe"
+    - echo "Uploading macOS binary..."
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-macos "$PACKAGE_REGISTRY_BASE/$CI_COMMIT_TAG/artEngineCLI-macos"
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file dist/artEngineCLI-macos "$PACKAGE_REGISTRY_BASE/latest/artEngineCLI-macos"
   rules:
     - if: $CI_COMMIT_TAG
