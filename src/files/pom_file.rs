@@ -19,6 +19,13 @@ pub fn pom_file(name: &str) -> String {
         <artengine.version>1.0</artengine.version>
     </properties>
 
+    <distributionManagement>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>https://gitlab.com/api/v4/projects/62990334/packages/maven</url>
+        </repository>
+    </distributionManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
