@@ -33,7 +33,7 @@ build:windows:
 
 build:macos:
   stage: build
-  image: ghcr.io/cross-rs/x86_64-apple-darwin:latest
+  image: rustembedded/cross:x86_64-apple-darwin-latest
   script:
     - cross build --release --target x86_64-apple-darwin
     - mkdir -p dist
