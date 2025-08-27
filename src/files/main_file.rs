@@ -8,7 +8,6 @@ import com.{}.scenes.MAIN_MENU_SCENE
 fun main() {{
     game.window.setWindowTitle(\"{}\")
     game.window.toggleFpsCounter(true)
-    game.window.setDimensions(500, 500)
 
     game.setTargetFPS(144)
     game.run(MAIN_MENU_SCENE)

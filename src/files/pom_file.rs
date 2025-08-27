@@ -13,8 +13,10 @@ pub fn pom_file(name: &str) -> String {
     <version>1.0</version>
 
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <kotlin.version>2.0.20</kotlin.version>
-        <serialization.version>1.8.0-RC</serialization.version>
+        <artengine.version>1.0</artengine.version>
     </properties>
 
     <dependencies>
@@ -25,15 +27,25 @@ pub fn pom_file(name: &str) -> String {
         </dependency>
 
         <dependency>
-            <groupId>org.jetbrains.kotlinx</groupId>
-            <artifactId>kotlinx-serialization-json</artifactId>
-            <version>${{serialization.version}}</version>
+            <groupId>com.artengine</groupId>
+            <artifactId>engine</artifactId>
+            <version>${{artengine.version}}</version>
         </dependency>
 
         <dependency>
             <groupId>com.artengine</groupId>
             <artifactId>engine</artifactId>
-            <version>1.0</version>
+            <version>${{artengine.version}}</version>
+            <classifier>sources</classifier>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.artengine</groupId>
+            <artifactId>engine</artifactId>
+            <version>${{artengine.version}}</version>
+            <classifier>javadoc</classifier>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
