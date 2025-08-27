@@ -30,9 +30,9 @@ pub fn get_current_dir_name() -> String {
     let current_dir = env::current_dir().expect("Failed to get current directory");
     let project_name = current_dir
         .file_name()
-        .expect("Failed to get folder name")
+        .expect("Failed to get folder name.")
         .to_string_lossy()
         .to_string();
-    
+
     project_name
 }
