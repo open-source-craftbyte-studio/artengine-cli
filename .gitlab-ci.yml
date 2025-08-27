@@ -13,10 +13,11 @@ build:linux:
     - rustup target add x86_64-unknown-linux-gnu
     - cargo build --release --target x86_64-unknown-linux-gnu
     - mkdir -p dist
-    - cp target/x86_64-unknown-linux-gnu/release/artengine-cli dist/artEngineCLI
+    - cp target/x86_64-unknown-linux-gnu/release/artengine-cli dist/artEngineCLI-linux
   artifacts:
     paths:
-      - dist/artEngineCLI
+      - dist/artEngineCLI-linux
+    expire_in: 1 week
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -28,10 +29,11 @@ build:windows:
     - apt-get update && apt-get install -y gcc-mingw-w64-x86-64
     - cargo build --release --target x86_64-pc-windows-gnu
     - mkdir -p dist
-    - cp target/x86_64-pc-windows-gnu/release/artengine-cli.exe dist/artEngineCLI.exe
+    - cp target/x86_64-pc-windows-gnu/release/artengine-cli.exe dist/artEngineCLI-windows.exe
   artifacts:
     paths:
-      - dist/artEngineCLI.exe
+      - dist/artEngineCLI-windows.exe
+    expire_in: 1 week
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -47,32 +49,36 @@ build:macos:
     - cargo install cargo-zigbuild
     - cargo zigbuild --release --target x86_64-apple-darwin
     - mkdir -p dist
-    - cp target/x86_64-apple-darwin/release/artengine-cli dist/artEngineCLI
+    - cp target/x86_64-apple-darwin/release/artengine-cli dist/artEngineCLI-macos
   artifacts:
     paths:
-      - dist/artEngineCLI
+      - dist/artEngineCLI-macos
+    expire_in: 1 week
   rules:
     - if: $CI_COMMIT_TAG
 
-upload:package:
+upload:generic:
   stage: upload
   image: curlimages/curl:latest
   needs:
-    - build:linux
-    - build:windows
-    - build:macos
+    - job: build:linux
+      artifacts: true
+    - job: build:windows
+      artifacts: true
+    - job: build:macos
+      artifacts: true
   script:
     - |
       curl --header "JOB-TOKEN: $CI_JOB_TOKEN" \
-           --upload-file dist/artEngineCLI \
+           --upload-file dist/artEngineCLI-linux \
            "${PACKAGE_REGISTRY_URL}/artEngineCLI-linux"
-    - |
+      
       curl --header "JOB-TOKEN: $CI_JOB_TOKEN" \
-           --upload-file dist/artEngineCLI.exe \
+           --upload-file dist/artEngineCLI-windows.exe \
            "${PACKAGE_REGISTRY_URL}/artEngineCLI-windows.exe"
-    - |
+      
       curl --header "JOB-TOKEN: $CI_JOB_TOKEN" \
-           --upload-file dist/artEngineCLI \
+           --upload-file dist/artEngineCLI-macos \
            "${PACKAGE_REGISTRY_URL}/artEngineCLI-macos"
   rules:
     - if: $CI_COMMIT_TAG
