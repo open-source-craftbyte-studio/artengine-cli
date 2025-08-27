@@ -20,14 +20,14 @@ You can install them with a single command depending on your system.
 ### Linux
 
 ```bash
-curl -L "https://gitlab.com/<namespace>/<project>/-/packages/generic/artengine/latest/artEngineCLI-linux" \
+curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-linux" \
   -o /usr/local/bin/artengine && chmod +x /usr/local/bin/artengine
 ```
 
 ### macOS
 
 ```bash
-curl -L "https://gitlab.com/<namespace>/<project>/-/packages/generic/artengine/latest/artEngineCLI-macos" \
+curl -L "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-macos" \
   -o /usr/local/bin/artengine && chmod +x /usr/local/bin/artengine
 ```
 
@@ -35,7 +35,7 @@ curl -L "https://gitlab.com/<namespace>/<project>/-/packages/generic/artengine/l
 
 ```bash
 Invoke-WebRequest `
-  -Uri "https://gitlab.com/<namespace>/<project>/-/packages/generic/artengine/latest/artEngineCLI-windows.exe" `
+  -Uri "https://gitlab.com/radziuDev/artengine-cli/-/packages/generic/artengine/latest/artEngineCLI-windows.exe" `
   -OutFile "C:\Program Files\ArtEngine\artengine.exe"
 
 setx PATH "%PATH%;C:\Program Files\ArtEngine"
