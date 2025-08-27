@@ -36,7 +36,8 @@ build:macos:
   image: rust:latest
   script:
     - apt-get update && apt-get install -y unzip
-    - curl -L https://ziglang.org/builds/zig-linux-x86_64-0.12.1.tar.xz | tar -xJ
+    - wget https://ziglang.org/download/0.12.1/zig-linux-x86_64-0.12.1.tar.xz
+    - tar -xf zig-linux-x86_64-0.12.1.tar.xz
     - export PATH="$PWD/zig-linux-x86_64-0.12.1:$PATH"
     - cargo install cargo-zigbuild
     - cargo zigbuild --release --target x86_64-apple-darwin
