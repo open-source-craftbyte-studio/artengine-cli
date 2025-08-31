@@ -1,7 +1,8 @@
 use std::{env, fs};
-use std::fs::Permissions;
-use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
+use std::fs::Permissions;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 
 pub fn get_strings(variable: &str) -> (String, String) {
     let mut chars = variable.chars();
