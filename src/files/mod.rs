@@ -5,3 +5,5 @@ pub mod button_file;
 pub mod entity_file;
 pub mod service_file;
 pub mod scene_file;
+pub mod start_sh_file;
+pub mod start_bat_file;

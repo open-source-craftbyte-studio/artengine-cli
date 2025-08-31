@@ -5,3 +5,7 @@ edition = "2021"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
+tar = "0.4.44"
+zip = "4.6.0"
+reqwest = { version = "0.12.23", features = ["blocking"] }
+flate2 = "1.1.2"

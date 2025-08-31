@@ -69,7 +69,7 @@ fn main() {
         },
         Commands::Build => build(),
         Commands::Run => run(&project_name),
-        Commands::Release => release(),
+        Commands::Release => release(&project_name),
     }
 }
 

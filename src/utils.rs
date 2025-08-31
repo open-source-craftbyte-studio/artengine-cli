@@ -1,4 +1,6 @@
 use std::{env, fs};
+use std::fs::Permissions;
+use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
 pub fn get_strings(variable: &str) -> (String, String) {
@@ -53,4 +55,13 @@ pub fn create_dir(path: String) {
 
 pub fn create_file(file_path: String, content: String) {
     fs::write(file_path, content).expect("❌ Failed to write file.");
+}
+
+pub fn set_executable(path: &str) {
+    #[cfg(unix)]
+    {
+        if let Err(e) = fs::set_permissions(path, Permissions::from_mode(0o755)) {
+            eprintln!("⚠️ Could not set executable permissions on {}: {}", path, e);
+        }
+    }
 }
