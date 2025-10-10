@@ -7,9 +7,9 @@ import com.{}.artEngine
 import java.awt.Color
 
 const val {}_SCENE = \"{}_scene\"
-class {} : Scene({}_SCENE) {{
+class {} : Scene({}_SCENE, artEngine) {{
     override fun onInit() {{
-        backgroundColor = Color.BLACK
+        setBackgroundColor(Color.BLACK)
     }}
 
     override fun update() {{
