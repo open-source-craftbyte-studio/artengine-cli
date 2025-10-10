@@ -2,10 +2,11 @@ pub fn entity_file(project_name: &str, entity_type: &str, entity_name: &str) -> 
     let content = format!(
         "package com.{}.objects.{}
 
-import com.artengine.types.GameScene
-import com.artengine.types.entity.*
+import com.artengine.Engine
+import com.artengine.types.entity.impl.Entity
+import com.artengine.types.scene.impl.Scene
 
-class {}(name: String, scene: GameScene) : GameObject(name, scene) {{
+class {}(name: String, engine: Engine, scene: Scene) : Entity(name, engine, scene) {{
     override fun update() {{
         // TODO: implement
     }}
