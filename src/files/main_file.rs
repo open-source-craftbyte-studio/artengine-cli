@@ -2,15 +2,17 @@ pub fn main_file(name: &str) -> String {
     let content = format!(
         "package com.{}
 
-import com.artengine.game
+import com.artengine.Engine
 import com.{}.scenes.MAIN_MENU_SCENE
 
-fun main() {{
-    game.window.setWindowTitle(\"{}\")
-    game.window.toggleFpsCounter(true)
+val artEngine = Engine()
 
-    game.setTargetFPS(144)
-    game.run(MAIN_MENU_SCENE)
+fun main() {{
+    artEngine.window.setWindowTitle(\"{}\")
+    artEngine.window.toggleFpsCounter(true)
+
+    artEngine.setTargetFPS(144)
+    artEngine.run(MAIN_MENU_SCENE)
 }}", name, name, name);
 
     content
